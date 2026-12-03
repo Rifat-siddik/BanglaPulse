@@ -1,0 +1,6 @@
+Flask
+feedparser
+requests
+beautifulsoup4
+python-dotenv
+scikit-learn

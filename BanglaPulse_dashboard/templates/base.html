@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BanglaPulse{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">B</span><span>Bangla<span class="accent">Pulse</span><small>NEWS INTELLIGENCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">▦ <span>Overview</span></a>
+    <a class="nav-link {% if request.path.startswith('/events') %}active{% endif %}" href="/events">◈ <span>Event Explorer</span></a>
+    <a class="nav-link {% if request.path == '/news' %}active{% endif %}" href="/news">▤ <span>All News</span></a>
+    <div class="sidebar-bottom"><span class="pulse-dot"></span> Local intelligence system<small>Bangladesh · Data workspace</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">BANGLADESH NEWS MONITORING</span><h1>{% block heading %}Overview{% endblock %}</h1></div><div class="top-right"><span class="live-pill"><i></i> LOCAL DATA</span><span class="date-label">BanglaPulse</span></div></header>
+    {% block content %}{% endblock %}
+    <footer>BanglaPulse <span>·</span> National News &amp; Public Sentiment Intelligence Platform</footer>
+  </main>
+</div>
+</body>
+</html>

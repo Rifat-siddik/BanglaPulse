@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Event Details | BanglaPulse{% endblock %}
+{% block heading %}Event Details{% endblock %}
+{% block content %}
+<div class="backline"><a href="/events">← Back to Event Explorer</a></div>
+<div class="panel detail-hero"><span class="type-tag {{ event.event_type }}">{{ event.event_type|replace('_',' ') }}</span><h2>{{ event.main_title }}</h2><div class="detail-metrics"><span><b>{{ event.article_count }}</b> Articles</span><span><b>{{ event.source_count }}</b> Sources</span><span><b>{{ event.event_id }}</b> Event ID</span></div></div>
+<div class="panel"><div class="panel-head"><div><h3>Related Coverage</h3><p>Articles assigned to this event</p></div></div>
+{% for article in event.articles %}
+<article class="news-row"><div class="news-source">{{ article.source or 'Unknown' }}</div><div class="news-content"><strong>{{ article.title }}</strong><p>{{ article.summary or 'No summary available.' }}</p><small>{{ article.published or 'Publication date unavailable' }}</small><br><a href="{{ article.url }}" target="_blank" rel="noopener">Read original ↗</a></div></article>
+{% else %}<div class="empty">No article details found.</div>{% endfor %}
+</div>
+{% if social %}
+<div class="panel"><div class="panel-head"><div><h3>Social Coverage</h3><p>Existing YouTube collection for this event</p></div></div>
+{% for video in social.videos %}
+<div class="video-row"><strong>{{ video.title }}</strong><small>{{ video.channel }} · {{ video.comments|length }} comments</small></div>
+{% endfor %}</div>
+{% endif %}
+{% endblock %}

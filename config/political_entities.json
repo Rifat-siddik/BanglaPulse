@@ -1,0 +1,34 @@
+{
+    "entities": [
+        {
+            "entity_id": "party_awami_league",
+            "canonical_name": "আওয়ামী লীগ",
+            "entity_type": "political_party",
+            "aliases": [
+                "আওয়ামী লীগ",
+                "আওয়ামী লীগ",
+                "আওয়ামীলীগ",
+                "আওয়ামীলীগ",
+                "আওয়ামী লিগ"
+            ]
+        },
+        {
+            "entity_id": "person_tarique_zia",
+            "canonical_name": "তারেক জিয়া",
+            "entity_type": "person",
+            "aliases": [
+                "তারেক জিয়া",
+                "তারেক জিয়া"
+            ]
+        },
+        {
+            "entity_id": "person_hafiz_uddin",
+            "canonical_name": "হাফিজ উদ্দিন",
+            "entity_type": "person",
+            "aliases": [
+                "হাফিজ উদ্দিন",
+                "হাফিজউদ্দিন"
+            ]
+        }
+    ]
+}

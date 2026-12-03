@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}All News | BanglaPulse{% endblock %}
+{% block heading %}All News{% endblock %}
+{% block content %}
+<div class="page-intro"><p>{{ articles|length }} unique collected articles across monitored publishers.</p></div>
+<div class="panel">
+{% for article in articles %}
+<article class="news-row"><div class="news-source">{{ article.source or 'Unknown' }}</div><div class="news-content"><strong>{{ article.title }}</strong><p>{{ article.summary or 'No summary available.' }}</p><small>{{ article.published or 'Publication date unavailable' }}</small><br><a href="{{ article.url }}" target="_blank" rel="noopener">Read original ↗</a></div></article>
+{% else %}<div class="empty">No articles found.</div>{% endfor %}
+</div>
+{% endblock %}

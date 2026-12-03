@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Comment Explorer | BanglaPulse{% endblock %}
+{% block heading %}Comment Explorer{% endblock %}
+
+{% block content %}
+<section class="comment-intro">
+  <div>
+    <div class="eyebrow">PUBLIC SOCIAL INTELLIGENCE</div>
+    <h2>What are people saying?</h2>
+    <p>Explore collected YouTube comments and available AI analysis.</p>
+  </div>
+</section>
+
+<section class="comment-stats">
+  <div class="comment-stat"><span>Total Comments</span><strong>{{ "{:,}".format(total_comments) }}</strong></div>
+  <div class="comment-stat"><span>Analyzed</span><strong>{{ "{:,}".format(analyzed_count) }}</strong></div>
+  <div class="comment-stat"><span>Not Analyzed</span><strong>{{ "{:,}".format(not_analyzed_count) }}</strong></div>
+  <div class="comment-stat"><span>Videos</span><strong>{{ "{:,}".format(total_videos) }}</strong></div>
+  <div class="comment-stat"><span>Events with Social Data</span><strong>{{ "{:,}".format(total_events) }}</strong></div>
+</section>
+
+<section class="comment-analysis-grid">
+  <div class="panel">
+    <div class="panel-head"><div><h3>Comment Sentiment</h3><p>Analyzed comments only · {{ analyzed_count }} records</p></div></div>
+    {% for label, count in sentiment_counts.items() %}
+      <div class="analysis-row"><span>{{ label|title }}</span><strong>{{ count }}</strong></div>
+    {% else %}
+      <div class="empty">No sentiment analysis available yet.</div>
+    {% endfor %}
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Detected Emotions</h3><p>From available comment analysis</p></div></div>
+    {% for label, count in emotion_counts.items() %}
+      <div class="analysis-row"><span>{{ label|title }}</span><strong>{{ count }}</strong></div>
+    {% else %}
+      <div class="empty">No emotions detected yet.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel comment-explorer">
+  <div class="panel-head">
+    <div><h3>Collected Comments</h3><p>Showing {{ comments|length }} matching comments</p></div>
+  </div>
+
+  <form class="comment-filters" method="get" action="/comments">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search comment, event, video or channel...">
+    <select name="event">
+      <option value="">All events</option>
+      {% for event_id, title in events.items() %}
+        <option value="{{ event_id }}" {% if selected_event == event_id %}selected{% endif %}>{{ title|truncate(65) }}</option>
+      {% endfor %}
+    </select>
+    <select name="sentiment">
+      <option value="">All statuses</option>
+      {% for label in ['positive', 'negative', 'neutral', 'mixed', 'uncertain', 'Not analyzed'] %}
+        <option value="{{ label }}" {% if selected_sentiment == label %}selected{% endif %}>{{ label|title }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+    <a href="/comments" class="reset-filter">Reset</a>
+  </form>
+
+  <div class="comment-list">
+    {% for item in comments %}
+    <article class="comment-card">
+      <div class="comment-card-top">
+        <span class="comment-channel">{{ item.channel or 'Unknown channel' }}</span>
+        {% if item.analyzed %}
+          <span class="sentiment-tag sentiment-{{ item.sentiment|lower }}">{{ item.sentiment|title }}</span>
+        {% else %}
+          <span class="sentiment-tag sentiment-pending">Not analyzed</span>
+        {% endif %}
+      </div>
+
+      <p class="comment-text">{{ item.text or 'Empty comment' }}</p>
+
+      <div class="comment-meta">
+        <span>Event: {{ item.event_title }}</span>
+        <span>Video: {{ item.video_title|truncate(90) }}</span>
+        <span>Likes: {{ item.like_count }}</span>
+        {% if item.published_at %}<span>{{ item.published_at }}</span>{% endif %}
+      </div>
+
+      {% if item.analyzed %}
+      <div class="comment-details">
+        {% if item.confidence is not none %}
+          <span>Confidence: {{ "%.2f"|format(item.confidence) }}</span>
+        {% endif %}
+        {% if item.emotions %}
+          <span>Emotions:
+            {% for emotion in item.emotions %}
+              {% if emotion is string %}{{ emotion }}{% elif emotion is mapping %}{{ emotion.get('label', emotion.get('emotion', '')) }}{% endif %}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+          </span>
+        {% endif %}
+        {% if item.event_relevance %}
+          <span>Event relevance: {{ item.event_relevance }}</span>
+        {% endif %}
+        {% if item.entity_stance %}
+          <span>Entity stance: {{ item.entity_stance }}</span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </article>
+    {% else %}
+      <div class="empty">No comments match your filters.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

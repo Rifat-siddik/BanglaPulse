@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Event Explorer | BanglaPulse{% endblock %}
+{% block heading %}Event Explorer{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Explore how different publishers cover the same developing story.</p></div>
+<div class="filter-tabs">
+<a class="{% if kind == 'all' %}selected{% endif %}" href="/events">All Events</a>
+<a class="{% if kind == 'common_event' %}selected{% endif %}" href="/events?type=common_event">Common Events</a>
+<a class="{% if kind == 'single_article' %}selected{% endif %}" href="/events?type=single_article">Single Articles</a>
+<a class="{% if kind == 'same_source_cluster' %}selected{% endif %}" href="/events?type=same_source_cluster">Same-source Groups</a>
+</div>
+<div class="panel">
+<div class="panel-head"><div><h3>{{ events|length }} Events</h3><p>Sorted by number of related articles</p></div></div>
+{% for event in events %}
+<a class="event-row event-row-large" href="/events/{{ event.event_id }}"><span class="event-symbol">◈</span><span class="event-main"><strong>{{ event.main_title or 'Untitled event' }}</strong><small>{{ (event.sources or [])|join(' · ') }}</small></span><span class="type-tag {{ event.event_type }}">{{ event.event_type|replace('_',' ') }}</span><span class="count-badge">{{ event.article_count }} articles</span></a>
+{% else %}<div class="empty">No events in this category.</div>{% endfor %}
+</div>
+{% endblock %}

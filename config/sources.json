@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Prothom Alo",
+    "website": "https://www.prothomalo.com",
+    "rss_url": "https://www.prothomalo.com/feed/",
+    "language": "bn"
+  },
+  {
+    "name": "The Daily Star",
+    "website": "https://www.thedailystar.net",
+    "rss_url": "https://www.thedailystar.net/frontpage/rss.xml",
+    "language": "en"
+  },
+  {
+    "name": "bdnews24",
+    "website": "https://bdnews24.com",
+    "rss_url": "https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true",
+    "language": "both"
+  },
+  {
+    "name": "Dhaka Tribune",
+    "website": "https://www.dhakatribune.com",
+    "rss_url": "",
+    "language": "en"
+  },
+  {
+    "name": "Jugantor",
+    "website": "https://www.jugantor.com",
+    "rss_url": "https://www.jugantor.com/feed/rss.xml",
+    "language": "bn"
+  },
+  {
+    "name": "Kaler Kantho",
+    "website": "https://www.kalerkantho.com",
+    "rss_url": "https://www.kalerkantho.com/rss.xml",
+    "language": "bn"
+  },
+  {
+    "name": "Jago News24",
+    "website": "https://www.jagonews24.com",
+    "rss_url": "https://www.jagonews24.com/rss/rss.xml",
+    "language": "bn"
+  },
+  {
+    "name": "Banglanews24",
+    "website": "https://www.banglanews24.com",
+    "rss_url": "https://www.banglanews24.com/rss/rss.xml",
+    "language": "bn"
+  },
+  {
+    "name": "Bangla Tribune",
+    "website": "https://www.banglatribune.com",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "Samakal",
+    "website": "https://samakal.com",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "Dhaka Post",
+    "website": "https://www.dhakapost.com",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "The Business Standard",
+    "website": "https://www.tbsnews.net",
+    "rss_url": "",
+    "language": "en"
+  },
+  {
+    "name": "The Financial Express",
+    "website": "https://thefinancialexpress.com.bd",
+    "rss_url": "",
+    "language": "en"
+  },
+  {
+    "name": "New Age",
+    "website": "https://www.newagebd.net",
+    "rss_url": "",
+    "language": "en"
+  },
+  {
+    "name": "RisingBD",
+    "website": "https://www.risingbd.com",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "Somoy News",
+    "website": "https://www.somoynews.tv",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "Jamuna Television",
+    "website": "https://www.jamuna.tv",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "Channel 24",
+    "website": "https://www.channel24bd.tv",
+    "rss_url": "",
+    "language": "bn"
+  },
+  {
+    "name": "BSS",
+    "website": "https://www.bssnews.net",
+    "rss_url": "",
+    "language": "en"
+  },
+  {
+    "name": "United News of Bangladesh",
+    "website": "https://unb.com.bd",
+    "rss_url": "",
+    "language": "en"
+  }
+]
