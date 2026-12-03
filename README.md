@@ -145,6 +145,44 @@ The long-term goal is to automate the entire pipeline so that newly published ne
 
 
 
+###########################################################
+
+## Dashboard Screenshots
+
+### Overview Dashboard
+![Overview Dashboard](screenshots/overview.png)
+
+### Event Explorer
+![Event Explorer](screenshots/event-explorer.png)
+
+### Event Details
+![Event Details](screenshots/event-details.png)
+
+### Comment Explorer
+![Comment Explorer](screenshots/comment-explorer.png)
+
+## Data Sources
+
+BanglaPulse currently collects news from configured Bangladeshi news portals through RSS feeds. YouTube Data API is used for related video and comment collection.
+
+Additional sources and platform integrations are planned.
+
+## Data Processing
+
+The project includes:
+- Duplicate news detection
+- Related event grouping
+- Social content filtering
+- Comment processing
+- Sentiment analysis
+
+## Limitations
+
+- Data collection depends on source availability and API restrictions.
+- Social media access depends on each platform's API permissions.
+- Sentiment analysis is still being developed and evaluated.
+- Additional platform integrations are planned.
+
 
 
 
